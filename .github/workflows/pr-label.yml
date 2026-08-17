@@ -9,6 +9,10 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    env:
+      # VULNERABLE PATTERN: token explicitly set as env var (common in real-world workflows)
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Echo PR info
         run: |
