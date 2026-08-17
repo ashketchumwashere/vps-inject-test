@@ -1,0 +1,20 @@
+name: PR Label Check
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Echo PR info
+        run: |
+          echo "PR title: ${{ github.event.pull_request.title }}"
+          echo "Branch: ${{ github.head_ref }}"
+          echo "Author: ${{ github.event.pull_request.user.login }}"
+      - name: Label by keywords
+        run: echo "Labeled PR from ${{ github.event.pull_request.user.login }}"
