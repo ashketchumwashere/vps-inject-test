@@ -1,2 +1,4 @@
 # vps-inject-test
-pull_request_target script injection test — VPS interception research
+GitHub Actions CI research repo. Runs automated label checks on PRs.
+
+To contribute: open a pull request with your changes.
